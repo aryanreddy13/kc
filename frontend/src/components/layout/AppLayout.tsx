@@ -143,10 +143,10 @@ export function AppLayout() {
       <aside className="hidden w-64 shrink-0 flex-col bg-slate-900 text-white md:flex">
         <div className="border-b border-slate-800 px-4 py-4">
           <p className="text-xs font-bold uppercase tracking-widest text-blue-400">
-            Singularity 2.0
+            R.E.A.C.H
           </p>
-          <p className="mt-0.5 text-sm font-semibold text-white">
-            Golden-Hour Mumbai
+          <p className="mt-0.5 text-xs font-medium leading-snug text-slate-200">
+            Rapid Emergency Assessment &amp; Coordination Hub
           </p>
         </div>
         <div className="flex-1 overflow-y-auto">{renderLinks()}</div>
@@ -164,7 +164,7 @@ export function AppLayout() {
           />
           <aside className="relative z-50 flex w-64 flex-col bg-slate-900 text-white">
             <div className="flex items-center justify-between border-b border-slate-800 px-4 py-4">
-              <span className="text-sm font-bold text-white">Singularity 2.0</span>
+              <span className="text-sm font-bold text-white">R.E.A.C.H</span>
               <button
                 type="button"
                 aria-label="Close navigation menu"
@@ -194,7 +194,7 @@ export function AppLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-sm font-semibold text-slate-800">
-              Mumbai Emergency Operations
+              R.E.A.C.H — Mumbai Operations
             </span>
             <StatusBadge label="PROTOTYPE / SIMULATED DATA" tone="amber" />
           </div>

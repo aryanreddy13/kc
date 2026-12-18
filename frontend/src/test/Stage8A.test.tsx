@@ -100,7 +100,9 @@ describe("Stage 8A Frontend Foundation", () => {
         </MemoryRouter>
       </AuthProvider>
     );
-    expect(screen.getByText(/Golden-Hour Operations Sign In/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Rapid Emergency Assessment & Coordination Hub/i)
+    ).toBeInTheDocument();
 
     // Authenticated DISPATCHER attempting to visit /admin sees 403 Access Denied
     sessionStorage.setItem("singularity_access_token", makeTestJwt("DISPATCHER"));

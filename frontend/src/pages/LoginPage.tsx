@@ -47,11 +47,11 @@ export function LoginPage() {
         <div className="flex items-center gap-2 text-blue-700">
           <ShieldAlert className="h-6 w-6" />
           <span className="text-xs font-bold uppercase tracking-widest">
-            Singularity 2.0
+            R.E.A.C.H
           </span>
         </div>
         <h1 className="mt-2 text-xl font-bold text-slate-900">
-          Golden-Hour Operations Sign In
+          Rapid Emergency Assessment &amp; Coordination Hub
         </h1>
         <p className="mt-1 text-xs text-slate-600">
           Authenticate using a backend-issued HS256 JWT Bearer token (

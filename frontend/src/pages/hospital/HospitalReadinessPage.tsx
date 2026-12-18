@@ -379,7 +379,7 @@ export function HospitalReadinessPage() {
       <ConfirmDialog
         open={confirmOpen}
         title="Confirm Hospital Readiness Update"
-        message="Publish updated readiness and capacity values to the Golden-Hour registry?"
+        message="Publish updated readiness and capacity values to the R.E.A.C.H registry?"
         confirmLabel="Save Readiness"
         onConfirm={() => void executeSave()}
         onCancel={() => setConfirmOpen(false)}
