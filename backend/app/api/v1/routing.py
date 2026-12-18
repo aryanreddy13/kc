@@ -1,5 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor
 from uuid import UUID
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -40,8 +42,13 @@ def _build_and_persist_route(
     hospital_id: UUID | None,
     include_weather: bool,
     shared_weather: WeatherAssessment | None = None,
+    precomputed_route=None,
 ) -> RoutingAssessment:
-    route = get_osrm_route(origin_lat, origin_lon, dest_lat, dest_lon)
+    route = (
+        precomputed_route
+        if precomputed_route is not None
+        else get_osrm_route(origin_lat, origin_lon, dest_lat, dest_lon)
+    )
     corridors = detect_flood_corridors(origin_lat, origin_lon, dest_lat, dest_lon)
 
     if include_weather:
@@ -161,8 +168,20 @@ def assess_hospital_routes(
         else None
     )
 
+    # Fetch OSRM routes concurrently (falls back cleanly to Haversine if OSRM is slow/unreachable)
+    def _fetch_for_hospital(h: Hospital):
+        return get_osrm_route(
+            payload.origin_lat,
+            payload.origin_lon,
+            h.latitude,
+            h.longitude,
+        )
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        precomputed_routes = list(pool.map(_fetch_for_hospital, hospitals))
+
     records: list[RoutingAssessment] = []
-    for h in hospitals:
+    for h, pre_route in zip(hospitals, precomputed_routes):
         rec = _build_and_persist_route(
             db,
             origin_lat=payload.origin_lat,
@@ -172,6 +191,7 @@ def assess_hospital_routes(
             hospital_id=h.id,
             include_weather=payload.include_weather,
             shared_weather=shared_weather,
+            precomputed_route=pre_route,
         )
         records.append(rec)
 

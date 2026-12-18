@@ -6,10 +6,18 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app.core.config import settings
 from app.core.database import Base, get_db
 from app.core.security import UserRole, create_access_token
 from app.main import app
 from app.seeds.seed import seed_mumbai_hospitals
+
+
+@pytest.fixture(autouse=True)
+def _isolate_external_credentials(monkeypatch):
+    """Ensure local .env API keys never cause live external calls during unit tests."""
+    monkeypatch.setattr(settings, "resend_api_key", None)
+    monkeypatch.setattr(settings, "pagerduty_routing_key", None)
 
 
 @pytest.fixture()
