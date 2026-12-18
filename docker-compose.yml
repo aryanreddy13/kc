@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kc-golden-hour-postgres
+    environment:
+      POSTGRES_USER: kc_user
+      POSTGRES_PASSWORD: kc_password
+      POSTGRES_DB: kc_golden_hour
+    ports:
+      - "5432:5432"
+    volumes:
+      - kc_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kc_user -d kc_golden_hour"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  kc_pgdata:

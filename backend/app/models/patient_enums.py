@@ -1,0 +1,77 @@
+from enum import Enum
+
+
+class EmergencyCategory(str, Enum):
+    """Extensible emergency categories for Stage 3 patient profiling."""
+
+    CARDIAC_EMERGENCY = "CARDIAC_EMERGENCY"
+    STROKE = "STROKE"
+    MAJOR_TRAUMA = "MAJOR_TRAUMA"
+    ROAD_TRAFFIC_ACCIDENT = "ROAD_TRAFFIC_ACCIDENT"
+    RESPIRATORY_EMERGENCY = "RESPIRATORY_EMERGENCY"
+    OBSTETRIC_EMERGENCY = "OBSTETRIC_EMERGENCY"
+    PEDIATRIC_EMERGENCY = "PEDIATRIC_EMERGENCY"
+    BURNS = "BURNS"
+    SEVERE_INFECTION_SEPSIS = "SEVERE_INFECTION_SEPSIS"
+    GENERAL_MEDICAL_EMERGENCY = "GENERAL_MEDICAL_EMERGENCY"
+
+
+class AgeCategory(str, Enum):
+    NEONATE = "NEONATE"
+    INFANT = "INFANT"
+    CHILD = "CHILD"
+    ADOLESCENT = "ADOLESCENT"
+    ADULT = "ADULT"
+    ELDERLY = "ELDERLY"
+    UNKNOWN = "UNKNOWN"
+
+
+class EmergencySeverity(str, Enum):
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MODERATE = "MODERATE"
+    LOW = "LOW"
+    UNKNOWN = "UNKNOWN"
+
+
+class ConsciousnessStatus(str, Enum):
+    ALERT = "ALERT"
+    VERBAL_RESPONSE = "VERBAL_RESPONSE"
+    PAIN_RESPONSE = "PAIN_RESPONSE"
+    UNRESPONSIVE = "UNRESPONSIVE"
+    UNKNOWN = "UNKNOWN"
+
+
+class BreathingStatus(str, Enum):
+    NORMAL = "NORMAL"
+    LABORED = "LABORED"
+    SHALLOW = "SHALLOW"
+    ABSENT = "ABSENT"
+    ASSISTED_VENTILATION = "ASSISTED_VENTILATION"
+    UNKNOWN = "UNKNOWN"
+
+
+class PregnancyStatus(str, Enum):
+    PREGNANT = "PREGNANT"
+    NOT_PREGNANT = "NOT_PREGNANT"
+    POSTPARTUM = "POSTPARTUM"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    UNKNOWN = "UNKNOWN"
+
+
+class VerificationStatus(str, Enum):
+    CONFIRMED = "CONFIRMED"
+    UNCONFIRMED = "UNCONFIRMED"
+    UNKNOWN = "UNKNOWN"
+
+
+class BloodGroup(str, Enum):
+    A_POS = "A+"
+    A_NEG = "A-"
+    B_POS = "B+"
+    B_NEG = "B-"
+    AB_POS = "AB+"
+    AB_NEG = "AB-"
+    O_POS = "O+"
+    O_NEG = "O-"
+    UNKNOWN = "UNKNOWN"
